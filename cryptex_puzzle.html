@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cryptex of the Cursed Crypt</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #1a0f0f 0%, #2d1810 50%, #1a0f0f 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(139, 69, 19, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(139, 69, 19, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 900px;
+            padding: 40px;
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+        }
+        
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 
+                0 0 20px rgba(212, 175, 55, 0.5),
+                0 0 40px rgba(212, 175, 55, 0.3),
+                2px 2px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: 4px;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(212, 175, 55, 0.5), 0 0 40px rgba(212, 175, 55, 0.3), 2px 2px 4px rgba(0, 0, 0, 0.8); }
+            50% { text-shadow: 0 0 30px rgba(212, 175, 55, 0.7), 0 0 60px rgba(212, 175, 55, 0.5), 2px 2px 4px rgba(0, 0, 0, 0.8); }
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            font-style: italic;
+            color: #b8924a;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+        }
+        
+        .riddle-box {
+            background: linear-gradient(135deg, rgba(45, 24, 16, 0.9), rgba(26, 15, 15, 0.9));
+            border: 3px solid #8b6914;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 50px;
+            box-shadow: 
+                0 0 30px rgba(212, 175, 55, 0.2),
+                inset 0 0 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .riddle-box::before {
+            content: '☠';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            font-size: 150px;
+            opacity: 0.05;
+            transform: rotate(15deg);
+        }
+        
+        .riddle-box::after {
+            content: '☠';
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            font-size: 150px;
+            opacity: 0.05;
+            transform: rotate(-15deg);
+        }
+        
+        .riddle-text {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #d4af37;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+            margin-bottom: 20px;
+        }
+        
+        .hint {
+            font-size: 1rem;
+            color: #8b6914;
+            font-style: italic;
+            margin-top: 15px;
+        }
+        
+        .cryptex-container {
+            perspective: 1000px;
+            margin-bottom: 80px;
+            padding-bottom: 20px;
+        }
+        
+        .cryptex {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 80px;
+            transform-style: preserve-3d;
+        }
+        
+        .dial {
+            position: relative;
+            width: 80px;
+            height: 120px;
+            background: linear-gradient(135deg, #4a3214 0%, #6b4e2a 50%, #4a3214 100%);
+            border: 4px solid #2d1f0f;
+            border-radius: 10px;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.6),
+                inset 0 2px 5px rgba(255, 255, 255, 0.1),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+            transform: rotateX(5deg);
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .dial:hover {
+            transform: rotateX(5deg) translateY(-5px);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.7),
+                0 0 20px rgba(212, 175, 55, 0.3),
+                inset 0 2px 5px rgba(255, 255, 255, 0.1),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dial::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 12px solid #d4af37;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+            z-index: 10;
+        }
+        
+        .letter-display {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #d4af37;
+            text-shadow: 
+                0 0 10px rgba(212, 175, 55, 0.5),
+                2px 2px 4px rgba(0, 0, 0, 0.8);
+            user-select: none;
+            z-index: 5;
+        }
+        
+        .dial-controls {
+            position: absolute;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            bottom: -55px;
+            left: 0;
+        }
+        
+        .dial-button {
+            background: linear-gradient(135deg, #6b4e2a, #4a3214);
+            border: 2px solid #8b6914;
+            color: #d4af37;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            padding: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .dial-button:hover {
+            background: linear-gradient(135deg, #8b6914, #6b4e2a);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .dial-button:active {
+            transform: translateY(0);
+        }
+        
+        .submit-button {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 15px 60px;
+            background: linear-gradient(135deg, #8b6914, #d4af37, #8b6914);
+            border: 3px solid #d4af37;
+            color: #1a0f0f;
+            cursor: pointer;
+            border-radius: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            box-shadow: 
+                0 10px 30px rgba(212, 175, 55, 0.3),
+                inset 0 2px 5px rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: block;
+            margin: 40px auto;
+            z-index: 100;
+        }
+        
+        .submit-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+        
+        .submit-button:hover::before {
+            left: 100%;
+        }
+        
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 15px 40px rgba(212, 175, 55, 0.5),
+                0 0 30px rgba(212, 175, 55, 0.4),
+                inset 0 2px 5px rgba(255, 255, 255, 0.3);
+        }
+        
+        .submit-button:active {
+            transform: translateY(-1px);
+        }
+        
+        .message {
+            margin-top: 30px;
+            font-size: 1.5rem;
+            min-height: 40px;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            animation: messageAppear 0.5s ease;
+        }
+        
+        @keyframes messageAppear {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .success {
+            color: #4CAF50;
+            text-shadow: 0 0 20px rgba(76, 175, 80, 0.6), 2px 2px 4px rgba(0, 0, 0, 0.8);
+            animation: successPulse 1s ease infinite;
+        }
+        
+        @keyframes successPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .error {
+            color: #ff4444;
+            text-shadow: 0 0 20px rgba(255, 68, 68, 0.6), 2px 2px 4px rgba(0, 0, 0, 0.8);
+            animation: shake 0.5s ease;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .victory-box {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(45, 24, 16, 0.9));
+            border: 3px solid #4CAF50;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 
+                0 0 40px rgba(76, 175, 80, 0.5),
+                inset 0 0 50px rgba(0, 0, 0, 0.3);
+            animation: victoryAppear 0.8s ease;
+        }
+        
+        @keyframes victoryAppear {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Confetti animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #d4af37;
+            position: absolute;
+            animation: confetti-fall 3s linear forwards;
+        }
+        
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .firework {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: firework-burst 1s ease-out forwards;
+        }
+        
+        @keyframes firework-burst {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--x), var(--y));
+                opacity: 0;
+            }
+        }
+        
+        @keyframes celebrate-pulse {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1) rotate(-5deg); }
+            75% { transform: scale(1.1) rotate(5deg); }
+        }
+        
+        .victory-text {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            line-height: 1.6;
+            color: #4CAF50;
+            text-shadow: 0 0 10px rgba(76, 175, 80, 0.5), 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        .skull-decoration {
+            font-size: 2rem;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+            margin: 0 15px;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .cryptex { flex-wrap: wrap; gap: 30px; }
+            .dial { width: 70px; height: 100px; }
+            .letter-display { font-size: 2.5rem; }
+            .submit-button { font-size: 1.2rem; padding: 12px 40px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚰️ THE CRYPTEX ⚰️</h1>
+        <p class="subtitle">From the Hidden Crypt of the Cursed Dungeon</p>
+        
+        <div class="riddle-box">
+            <div class="riddle-text">
+                <span class="skull-decoration">💀</span>
+                Five names carved in stone eternal,<br>
+                Five souls trapped in death infernal.<br>
+                The Flesh-Eater's hunger never sates,<br>
+                His name unlocks the cryptex gates.
+                <span class="skull-decoration">💀</span>
+            </div>
+        </div>
+        
+        <div class="cryptex-container">
+            <div class="cryptex" id="cryptex">
+                <!-- Dials will be generated by JavaScript -->
+            </div>
+        </div>
+        
+        <button class="submit-button" onclick="checkSolution()">UNLOCK THE CRYPTEX</button>
+        
+        <div class="message" id="message"></div>
+        
+        <div id="victoryBox" style="display: none;"></div>
+    </div>
+    
+    <script>
+        const SOLUTION = "VORTIGERN";
+        const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        let currentLetters = Array(SOLUTION.length).fill('A');
+        
+        // Anti-cheat protection
+        let devtoolsOpen = false;
+        let antiCheatActive = false;
+        
+        // Delay activation by 2 seconds to avoid false positives
+        setTimeout(() => {
+            antiCheatActive = true;
+        }, 2000);
+        
+        // Detect devtools by window size
+        function detectDevTools() {
+            if (!antiCheatActive) return;
+            
+            const threshold = 160;
+            const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+            const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+            
+            if (widthThreshold || heightThreshold) {
+                if (!devtoolsOpen) {
+                    devtoolsOpen = true;
+                    triggerCheatDetection();
+                }
+            }
+        }
+        
+        // Override console methods
+        const originalLog = console.log;
+        console.log = console.warn = console.error = console.dir = function() {
+            if (antiCheatActive && !devtoolsOpen) {
+                devtoolsOpen = true;
+                triggerCheatDetection();
+            }
+            return originalLog.apply(console, arguments);
+        };
+        
+        function triggerCheatDetection() {
+            document.body.innerHTML = `
+                <div style="display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #1a0f0f; color: #ff4444; font-family: 'Cinzel', serif; text-align: center; padding: 40px;">
+                    <div>
+                        <h1 style="font-size: 4rem; margin-bottom: 30px; text-shadow: 0 0 20px rgba(255, 68, 68, 0.6);">⚠️ CHEATER DETECTED ⚠️</h1>
+                        <p style="font-size: 2rem; line-height: 1.6; max-width: 800px; margin: 0 auto;">
+                            The cryptex senses your treachery.<br>
+                            You attempted to peer into the forbidden knowledge.<br><br>
+                            <span style="color: #d4af37;">The puzzle rejects you.</span><br><br>
+                            Close the developer tools and refresh to try again.<br>
+                            <em style="font-size: 1.5rem; color: #8b6914;">This time, play fairly.</em>
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Check every 500ms
+        setInterval(() => {
+            if (antiCheatActive && !devtoolsOpen) {
+                detectDevTools();
+            }
+        }, 500);
+        
+        // Prevent right-click
+        document.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            if (antiCheatActive) {
+                const messageEl = document.getElementById('message');
+                if (messageEl) {
+                    messageEl.textContent = '⚠️ The cryptex resists your inspection attempts...';
+                    messageEl.className = 'message error';
+                    setTimeout(() => {
+                        messageEl.textContent = '';
+                    }, 3000);
+                }
+            }
+        });
+        
+        // Prevent keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'F12' || 
+                (e.ctrlKey && e.shiftKey && e.key === 'I') ||
+                (e.ctrlKey && e.shiftKey && e.key === 'J') ||
+                (e.ctrlKey && e.shiftKey && e.key === 'C') ||
+                (e.ctrlKey && e.key === 'U') ||
+                (e.metaKey && e.altKey && e.key === 'I') ||
+                (e.metaKey && e.altKey && e.key === 'J') ||
+                (e.metaKey && e.altKey && e.key === 'C')) {
+                e.preventDefault();
+                if (antiCheatActive) {
+                    const messageEl = document.getElementById('message');
+                    if (messageEl) {
+                        messageEl.textContent = '⚠️ The cryptex blocks your attempt to cheat...';
+                        messageEl.className = 'message error';
+                        setTimeout(() => {
+                            messageEl.textContent = '';
+                        }, 3000);
+                    }
+                }
+            }
+        });
+        
+        // Obfuscate the solution check
+        function checkSolution() {
+            const userAnswer = currentLetters.join('');
+            const messageEl = document.getElementById('message');
+            const victoryBox = document.getElementById('victoryBox');
+            
+            // Encode solution for comparison (simple obfuscation)
+            const encoded = btoa(userAnswer);
+            const correctEncoded = btoa(SOLUTION);
+            
+            if (encoded === correctEncoded) {
+                // CELEBRATION TIME!
+                celebrate();
+                
+                messageEl.textContent = '🎉 THE CRYPTEX OPENS! 🎉';
+                messageEl.className = 'message success';
+                
+                victoryBox.style.display = 'block';
+                victoryBox.className = 'victory-box';
+                victoryBox.innerHTML = `
+                    <div class="victory-text">
+                        <span class="skull-decoration">💀</span>
+                        The ancient locks click open, one by one.<br>
+                        You have spoken the name of VORTIGERN THE FLESH-EATER,<br>
+                        and the cryptex yields its secrets.<br><br>
+                        Within lies a scroll with a single message:<br><br>
+                        <em style="color: #d4af37; font-size: 2rem;">"The Flesh-Eater's hunger lives eternal.<br>
+                        You spoke his name. He awakens.<br>
+                        Run."</em>
+                        <span class="skull-decoration">💀</span>
+                    </div>
+                `;
+                
+                // Animate the dials opening
+                document.querySelectorAll('.dial').forEach((dial, i) => {
+                    setTimeout(() => {
+                        dial.style.transform = 'rotateX(90deg)';
+                        dial.style.opacity = '0.5';
+                        dial.style.animation = 'celebrate-pulse 0.5s ease';
+                    }, i * 100);
+                });
+                
+                // Animate the title
+                document.querySelector('h1').style.animation = 'celebrate-pulse 1s ease infinite';
+                
+            } else {
+                messageEl.textContent = '❌ The cryptex remains locked. The wrong name has been spoken.';
+                messageEl.className = 'message error';
+                
+                // Shake the cryptex
+                document.getElementById('cryptex').style.animation = 'shake 0.5s ease';
+                setTimeout(() => {
+                    document.getElementById('cryptex').style.animation = '';
+                }, 500);
+            }
+        }
+        
+        function celebrate() {
+            // Create confetti
+            createConfetti();
+            
+            // Create fireworks
+            createFireworks();
+            
+            // Flash the background
+            flashBackground();
+            
+            // Play victory sound effect (using Web Audio API)
+            playVictorySound();
+        }
+        
+        function createConfetti() {
+            const colors = ['#d4af37', '#8b6914', '#4CAF50', '#ff4444', '#c77dff'];
+            const confettiCount = 100;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.height = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    confetti.style.animationDelay = (Math.random() * 0.5) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 30);
+            }
+        }
+        
+        function createFireworks() {
+            const colors = ['#d4af37', '#8b6914', '#4CAF50', '#ff6b6b'];
+            
+            for (let burst = 0; burst < 5; burst++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight * 0.5;
+                    
+                    for (let i = 0; i < 30; i++) {
+                        const firework = document.createElement('div');
+                        firework.className = 'firework';
+                        firework.style.left = x + 'px';
+                        firework.style.top = y + 'px';
+                        firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                        
+                        const angle = (Math.PI * 2 * i) / 30;
+                        const velocity = Math.random() * 100 + 50;
+                        const xVel = Math.cos(angle) * velocity;
+                        const yVel = Math.sin(angle) * velocity;
+                        
+                        firework.style.setProperty('--x', xVel + 'px');
+                        firework.style.setProperty('--y', yVel + 'px');
+                        
+                        document.body.appendChild(firework);
+                        
+                        setTimeout(() => firework.remove(), 1000);
+                    }
+                }, burst * 400);
+            }
+        }
+        
+        function flashBackground() {
+            const body = document.body;
+            let flashCount = 0;
+            const flashInterval = setInterval(() => {
+                if (flashCount % 2 === 0) {
+                    body.style.background = 'linear-gradient(135deg, #2d1810 0%, #d4af37 50%, #2d1810 100%)';
+                } else {
+                    body.style.background = 'linear-gradient(135deg, #1a0f0f 0%, #2d1810 50%, #1a0f0f 100%)';
+                }
+                flashCount++;
+                if (flashCount >= 6) {
+                    clearInterval(flashInterval);
+                    body.style.background = 'linear-gradient(135deg, #1a0f0f 0%, #2d1810 50%, #1a0f0f 100%)';
+                }
+            }, 200);
+        }
+        
+        function playVictorySound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Play a triumphant chord progression
+                const notes = [
+                    { freq: 523.25, start: 0, duration: 0.5 },      // C5
+                    { freq: 659.25, start: 0.1, duration: 0.5 },    // E5
+                    { freq: 783.99, start: 0.2, duration: 0.5 },    // G5
+                    { freq: 1046.50, start: 0.3, duration: 0.8 },   // C6
+                ];
+                
+                notes.forEach(note => {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = note.freq;
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime + note.start);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + note.start + note.duration);
+                    
+                    oscillator.start(audioContext.currentTime + note.start);
+                    oscillator.stop(audioContext.currentTime + note.start + note.duration);
+                });
+            } catch (e) {
+                console.log('Audio not supported');
+            }
+        }
+        
+        function createDials() {
+            const cryptex = document.getElementById('cryptex');
+            cryptex.innerHTML = '';
+            
+            for (let i = 0; i < SOLUTION.length; i++) {
+                const dial = document.createElement('div');
+                dial.className = 'dial';
+                dial.innerHTML = `
+                    <div class="letter-display" id="letter-${i}">${currentLetters[i]}</div>
+                    <div class="dial-controls">
+                        <button class="dial-button" onclick="rotateDial(${i}, 1)">▲</button>
+                        <button class="dial-button" onclick="rotateDial(${i}, -1)">▼</button>
+                    </div>
+                `;
+                cryptex.appendChild(dial);
+            }
+        }
+        
+        function rotateDial(index, direction) {
+            const currentIndex = LETTERS.indexOf(currentLetters[index]);
+            let newIndex = (currentIndex + direction + LETTERS.length) % LETTERS.length;
+            currentLetters[index] = LETTERS[newIndex];
+            
+            document.getElementById(`letter-${index}`).textContent = currentLetters[index];
+            
+            // Add rotation animation
+            const letterDisplay = document.getElementById(`letter-${index}`);
+            letterDisplay.style.transition = 'transform 0.3s ease';
+            letterDisplay.style.transform = direction > 0 ? 'rotateX(360deg)' : 'rotateX(-360deg)';
+            setTimeout(() => {
+                letterDisplay.style.transform = 'rotateX(0deg)';
+            }, 300);
+        }
+        
+        // Initialize the cryptex
+        createDials();
+    </script>
+<script>
+(function() {
+    "use strict";
+    document.addEventListener("contextmenu", e => e.preventDefault());
+    document.addEventListener("keydown", e => {
+        if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && e.keyCode === 73) || 
+            (e.ctrlKey && e.shiftKey && e.keyCode === 74) || (e.ctrlKey && e.keyCode === 85) || 
+            (e.ctrlKey && e.shiftKey && e.keyCode === 67) || (e.metaKey && e.altKey && e.keyCode === 73) || 
+            (e.metaKey && e.altKey && e.keyCode === 74)) {
+            e.preventDefault();
+            return false;
+        }
+    });
+    let devtoolsOpen = false;
+    const threshold = 160;
+    setInterval(() => {
+        if (window.outerHeight - window.innerHeight > threshold || window.outerWidth - window.innerWidth > threshold) {
+            if (!devtoolsOpen) {
+                devtoolsOpen = true;
+                document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#000;color:#f00;font-size:2rem;text-align:center;font-family:monospace;">⚠️ CHEATING DETECTED ⚠️<br>DevTools are disabled.<br>Reload to continue.</div>';
+            }
+        }
+    }, 500);
+})();
+</script>
+</body>
+</html>
